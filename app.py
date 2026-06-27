@@ -6,7 +6,7 @@ from datetime import datetime, date
 import json
 
 app = Flask(__name__)
-app.secret_key = "clubhouse_secret_key_2024"
+app.secret_key = os.environ.get("SECRET_KEY", "clubhouse_secret_key_2024")
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MEMBERS_CSV = os.path.join(BASE_DIR, "data", "members.csv")
@@ -283,4 +283,5 @@ def all_bookings():
     return jsonify({"bookings": upcoming})
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port, debug=False)
