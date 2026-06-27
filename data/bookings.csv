@@ -1,0 +1,2 @@
+booking_id,flat_number,member_name,booking_type,booking_date,start_time,end_time,total_hours,amount,upi_ref,status,booked_at
+62601DB1,F306,Resident F306,daily,2026-07-10,07:00,22:00,15,1500,12345,confirmed,2026-06-27 22:52:10
